@@ -1,3 +1,6 @@
+import datetime
+from tabulate import tabulate # Se importa la libreria tabulate
+
 usuarios = []
 
 while True:  # Bucle principal para múltiples usuarios
@@ -18,7 +21,6 @@ while True:  # Bucle principal para múltiples usuarios
             print("Por favor, ingresa un número válido para la edad.")
 
     # Año actual
-    import datetime
     anio_actual = datetime.datetime.now().year
 
     # Determinar mensaje
@@ -28,16 +30,12 @@ while True:  # Bucle principal para múltiples usuarios
         mensaje = f"Hola {nombre}, tiene {edad} años. Disfruta tu juventud!"
     else:
         anios_100 = anio_actual + (100 - edad)
-    mensaje = f"Cumpliras 100 años en el año {anios_100}"
+        mensaje = f"Cumpliras 100 años en el año {anios_100}"
 
     print(mensaje)
 
     # Guardar datos en la lista
-    usuarios.append({
-        "nombre": nombre,
-        "edad": edad,
-        "mensaje": mensaje
-    })
+    usuarios.append([nombre, edad, mensaje])
 
     # Preguntar si se desea ingresar otro usuario
     while True:
@@ -51,6 +49,17 @@ while True:  # Bucle principal para múltiples usuarios
         print("Programa terminaado. ¡Hasta luego!")
         break
 
+    # Reporte final con tabulate
+
+    tabla = tabulate(usuarios, headers=["Nombre", "Edad", "Mensaje"], tablefmt="fancy_grid")
+
 print("\n === Reporte de usarios ingresados ===")
-for u in usuarios:
-    print(f"{u['nombre']} ({u['edad']} años): {u['mensaje']}")
+print(tabla)
+
+# Guardamod el reporte  en un archivo
+
+with open("reporte.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("=== Reporte de usuarios ingresados ===\n\n")
+    archivo.write(tabla)
+
+print("\n✅ Reporte guardado en reporte.txt")
